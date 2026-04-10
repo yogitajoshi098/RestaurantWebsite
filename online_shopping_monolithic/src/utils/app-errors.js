@@ -42,7 +42,7 @@ class APIError extends AppError {
 class BadRequestError extends AppError {
   constructor(description = "Bad request", logingErrorResponse) {
     super(
-      "NOT FOUND",
+      "BAD REQUEST",
       STATUS_CODES.BAD_REQUEST,
       description,
       true,

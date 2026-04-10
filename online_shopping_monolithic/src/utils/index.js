@@ -17,7 +17,7 @@ module.exports.ValidatePassword = async (
   savedPassword,
   salt
 ) => {
-  return (await this.GeneratePassword(enteredPassword, salt)) === savedPassword;
+  return (await bcrypt.hash(enteredPassword, salt)) === savedPassword;
 };
 
 module.exports.GenerateSignature = async (payload) => {
@@ -32,12 +32,11 @@ module.exports.GenerateSignature = async (payload) => {
 module.exports.ValidateSignature = async (req) => {
   try {
     const signature = req.get("Authorization");
-    console.log(signature);
+    if (!signature) return false;
     const payload = await jwt.verify(signature.split(" ")[1], APP_SECRET);
     req.user = payload;
     return true;
   } catch (error) {
-    console.log(error);
     return false;
   }
 };
